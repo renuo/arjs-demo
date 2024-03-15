@@ -3,6 +3,7 @@
 <script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
 <script src="aframe-ar.js"> </script>
 <body style='margin : 0px; overflow: hidden;'>
+    <!--
 <a-scene embedded arjs='sourceType: webcam; debugUIEnabled: false;'>
     <a-marker preset='custom' url='pattern.patt'>
         <a-box position='0 0.5 0' material='color: green;opacity: 0.5'></a-box>
@@ -12,5 +13,18 @@
     </a-marker>
     <a-entity camera></a-entity>
 </a-scene>
+    -->
+     <a-scene embedded arjs>
+        <a-assets>
+            <a-asset-item id="glb-asset" src="CesiumMan.glb"></a-asset-item>
+        </a-assets>
+        <a-marker-camera preset="hiro">
+            <a-entity
+                animation-mixer
+                gltf-model="#glb-asset"
+                scale="0.2 0.2 0.2">
+            </a-entity>
+         </a-marker-camera>
+ </a-scene>
 </body>
 </html>
